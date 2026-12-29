@@ -1,0 +1,69 @@
+---
+layout: default
+title: alkan lab / news / archive
+categories:
+ - news
+---
+
+<div class="row">
+	<div class="col-lg-12">
+		<div class="centered-pills">
+			<ul class="nav nav-pills note">
+				<li role="presentation" class="nav-item">
+					<a class="nav-link off" href="/news/">
+						<i class="fa fa-refresh fa-fw"></i> Timeline
+					</a>
+				</li>
+				<li role="presentation" class="nav-item">
+					<a class="nav-link active" href="/news/archive/">
+						<i class="fa fa-list-ul fa-fw"></i> Index
+					</a>
+				</li>
+			</ul>
+		</div>
+		<div class="bigspacer"></div>
+	</div>
+</div>
+
+{% for post in site.categories.news %}
+
+    {% cycle 'add rows': '<div class="row">', '', '' %}
+		<div class="col-lg-4 postbox">
+			<div class="smallhead">
+				<a href="{{ post.url }}" class="off">{{ post.title }}</a>
+			</div>
+			<div class="smallspacer"></div>
+			<div class="smallnote">
+				{{ post.date | date: "%-d %b %Y" }}
+				{% if post.author %}
+				{% assign author_url = nil %}
+				{% for member in site.categories.team %}
+					{% if member.title == post.author %}
+						{% assign author_url = member.url %}
+					{% endif %}
+				{% endfor %}
+				by {% if author_url %}<a class="off" href="{{ author_url }}">{{ post.author }}</a>{% else %}{{ post.author }}{% endif %}
+				{% endif %}
+				{% if post.authors %}
+				{% assign first_url = nil %}
+				{% assign last_url = nil %}
+				{% for member in site.categories.team %}
+					{% if member.title == post.authors.first %}
+						{% assign first_url = member.url %}
+					{% endif %}
+					{% if member.title == post.authors.last %}
+						{% assign last_url = member.url %}
+					{% endif %}
+				{% endfor %}
+				by
+				{% if first_url %}<a class="off" href="{{ first_url }}">{{ post.authors.first }}</a>{% else %}{{ post.authors.first }}{% endif %}
+				and
+				{% if last_url %}<a class="off" href="{{ last_url }}">{{ post.authors.last }}</a>{% else %}{{ post.authors.last }}{% endif %}
+				{% endif %}
+			</div>
+			<div class="bigspacer"></div>
+			<div class="spacer"></div>
+        </div>
+    {% cycle 'close rows': '', '', '</div>' %}
+{% endfor %}
+{% cycle 'close rows': '', '</div>', '</div>' %}

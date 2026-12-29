@@ -1,0 +1,163 @@
+---
+layout: default
+title: alkan lab / news
+categories:
+ - news
+---
+
+<!--
+============================================================================
+HOW TO ADD A NEWSLETTER / NEWS POST
+
+Save a Markdown file in news/_posts/ named YYYY-MM-DD-short-title.md, e.g.:
+  news/_posts/2026-12-29-winter-2026-newsletter.md
+
+with YAML front matter at the top:
+
+---
+layout: post
+title: Alkan Lab Newsletter — Winter 2026
+author: Can Alkan
+# authors:               # optional, instead of `author`, for two co-authors
+#  - First Author
+#  - Second Author
+# image: /images/news/example.png   # optional right-floated image
+# link: https://...                 # optional link wrapped around `image`
+---
+
+Write the newsletter body in Markdown below the front matter. Each post gets
+its own permalink at /news/<short-title>/ and is also shown on /news/.
+============================================================================
+-->
+
+{% if site.categories.news and site.categories.news.size > 0 %}
+
+<div class="row">
+	<div class="col-lg-12">
+		<div class="centered-pills">
+			<ul class="nav nav-pills note">
+				<li role="presentation" class="nav-item">
+					<a class="nav-link active" href="/news/">
+						<i class="fa fa-refresh fa-fw"></i> Timeline
+					</a>
+				</li>
+				<li role="presentation" class="nav-item">
+					<a class="nav-link off" href="/news/archive/">
+						<i class="fa fa-list-ul fa-fw"></i> Index
+					</a>
+				</li>
+			</ul>
+		</div>
+		<div class="bigspacer"></div>
+	</div>
+</div>
+
+<div class="post-list">
+
+{% for post in site.categories.news %}
+
+	<div class="blog-post">
+		<div class="row">
+			<div class="col-lg-1"></div>
+			<div class="col-lg-10">
+				<div class="media">
+					<div class="media-body">
+						<div class="title media-heading">
+							<a href="{{ post.url }}" class="off">{{ post.title }}</a>
+						</div>
+						<p>
+						<div class="smallhead">
+							{{ post.date | date: "%-d %b %Y" }}
+							{% if post.author %}
+							{% assign author_url = nil %}
+							{% for member in site.categories.team %}
+								{% if member.title == post.author %}
+									{% assign author_url = member.url %}
+								{% endif %}
+							{% endfor %}
+							by {% if author_url %}<a class="off" href="{{ author_url }}">{{ post.author }}</a>{% else %}{{ post.author }}{% endif %}
+							{% endif %}
+							{% if post.authors %}
+							{% assign first_url = nil %}
+							{% assign last_url = nil %}
+							{% for member in site.categories.team %}
+								{% if member.title == post.authors.first %}
+									{% assign first_url = member.url %}
+								{% endif %}
+								{% if member.title == post.authors.last %}
+									{% assign last_url = member.url %}
+								{% endif %}
+							{% endfor %}
+							by
+							{% if first_url %}<a class="off" href="{{ first_url }}">{{ post.authors.first }}</a>{% else %}{{ post.authors.first }}{% endif %}
+							and
+							{% if last_url %}<a class="off" href="{{ last_url }}">{{ post.authors.last }}</a>{% else %}{{ post.authors.last }}{% endif %}
+							{% endif %}
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-lg-1"></div>
+		</div>
+
+		<div class="bigspacer"></div>
+
+		<div class="row">
+			<div class="col-lg-1"></div>
+			<div class="col-lg-10">
+				{% if post.image %}
+				{% if post.link %}
+				<a href="{{ post.link }}">
+					<img class="offset" src="{{ post.image }}">
+				</a>
+				{% else %}
+				<img class="offset" src="{{ post.image }}">
+				{% endif %}
+				{% endif %}
+				<div class="post">
+					{{ post.content }}
+				</div>
+			</div>
+			<div class="col-lg-1"></div>
+		</div>
+
+		<div class="bigspacer"></div>
+		<div class="spacer"></div>
+
+	</div>
+
+{% endfor %}
+
+</div>
+
+<div class="row">
+	<div class="col-lg-12">
+		<div id="scroll" class="centered-pills">
+			<ul class="nav nav-pills note">
+				<li role="presentation">
+					<a class="off" href="/news/">
+						<i class="fa fa-chevron-up fa-fw"></i> Back to top
+					</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</div>
+
+{% else %}
+
+<div class="row">
+	<div class="col-lg-1"></div>
+	<div class="col-lg-10">
+		<div class="title">
+			News
+		</div>
+		<div class="bigspacer"></div>
+		<div class="note text-gray">
+			No newsletters posted yet. Add Markdown posts to <code>news/_posts/</code> using <code>layout: post</code>.
+		</div>
+	</div>
+	<div class="col-lg-1"></div>
+</div>
+
+{% endif %}
