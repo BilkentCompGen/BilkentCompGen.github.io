@@ -1,0 +1,26 @@
+<!-- Tabs shared by the three news pages. For a new yearly summary, update the
+     label below and the contents of news/index.md. -->
+<div class="row">
+	<div class="col-lg-12">
+		<div class="centered-pills">
+			<ul class="nav nav-pills note">
+				<li role="presentation" class="nav-item">
+					<a class="nav-link {% if page.url == '/news/' %}active{% else %}off{% endif %}" href="/news/">
+						<i class="fa fa-calendar fa-fw"></i> 2026 Summary
+					</a>
+				</li>
+				<li role="presentation" class="nav-item">
+					<a class="nav-link {% if page.url == '/news/all/' %}active{% else %}off{% endif %}" href="/news/all/">
+						<i class="fa fa-refresh fa-fw"></i> All News
+					</a>
+				</li>
+				<li role="presentation" class="nav-item">
+					<a class="nav-link {% if page.url == '/news/archive/' %}active{% else %}off{% endif %}" href="/news/archive/">
+						<i class="fa fa-list-ul fa-fw"></i> Index
+					</a>
+				</li>
+			</ul>
+		</div>
+		<div class="bigspacer"></div>
+	</div>
+</div>

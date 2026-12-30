@@ -1,6 +1,6 @@
 ---
 layout: default
-title: alkan lab / news
+title: alkan lab / news / all
 categories:
  - news
 ---
@@ -26,28 +26,18 @@ author: Can Alkan
 ---
 
 Write the newsletter body in Markdown below the front matter. Each post gets
-its own permalink at /news/<short-title>/ and is also shown on /news/.
+its own permalink at /news/<short-title>/ and is also shown on /news/all/.
 ============================================================================
 -->
 
 {% if site.categories.news and site.categories.news.size > 0 %}
 
+{% include news-tabs.html %}
+
 <div class="row">
-	<div class="col-lg-12">
-		<div class="centered-pills">
-			<ul class="nav nav-pills note">
-				<li role="presentation" class="nav-item">
-					<a class="nav-link active" href="/news/">
-						<i class="fa fa-refresh fa-fw"></i> Timeline
-					</a>
-				</li>
-				<li role="presentation" class="nav-item">
-					<a class="nav-link off" href="/news/archive/">
-						<i class="fa fa-list-ul fa-fw"></i> Index
-					</a>
-				</li>
-			</ul>
-		</div>
+	<div class="col-lg-6 offset-lg-3">
+		<input type="search" id="news-search" class="form-control" placeholder="Search news" aria-label="Search news" autocomplete="off">
+		<div id="news-search-status" class="smallnote text-gray text-center" role="status"></div>
 		<div class="bigspacer"></div>
 	</div>
 </div>
@@ -56,7 +46,7 @@ its own permalink at /news/<short-title>/ and is also shown on /news/.
 
 {% for post in site.categories.news %}
 
-	<div class="blog-post">
+	<div class="blog-post news-item">
 		<div class="row">
 			<div class="col-lg-1"></div>
 			<div class="col-lg-10">
@@ -135,7 +125,7 @@ its own permalink at /news/<short-title>/ and is also shown on /news/.
 		<div id="scroll" class="centered-pills">
 			<ul class="nav nav-pills note">
 				<li role="presentation">
-					<a class="off" href="/news/">
+					<a class="off" href="/news/all/">
 						<i class="fa fa-chevron-up fa-fw"></i> Back to top
 					</a>
 				</li>
@@ -143,6 +133,8 @@ its own permalink at /news/<short-title>/ and is also shown on /news/.
 		</div>
 	</div>
 </div>
+
+<script src="/js/news-search.js" defer></script>
 
 {% else %}
 
