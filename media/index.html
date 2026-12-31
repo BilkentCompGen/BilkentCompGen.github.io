@@ -16,9 +16,10 @@ categories:
 #
 # thumb  local file under images/media/thumb/, this is what the grid loads.
 #        Required. Keep the long edge around 1400px.
-# full   optional link to the full-resolution copy on Google Drive. When
-#        present the photo becomes clickable and opens in a new tab; when
-#        absent the photo just sits there, which is fine.
+# full   optional link to the full-resolution copy. Every photo opens in the
+#        viewer when clicked. With a direct image link (.jpg, .png, .webp)
+#        the viewer loads that file; with any other link, such as a Drive
+#        page, it shows the thumb plus an "Original" link.
 # date   optional, shown in small grey type under the caption.
 #
 # The full-size originals live in images/media/full/ but are NOT committed
@@ -312,12 +313,12 @@ labphotos:
 	{% assign src = item.thumb | default: item.full | default: item.image %}
 	{% assign link = item.full | default: item.image %}
 	<div class="col-lg-4 col-md-6 mediabox">
-		{% if link %}<a href="{{ link }}" target="_blank" rel="noopener">{% endif %}
+		<a class="zoom" href="{{ link | default: src }}"{% if link %} data-full{% endif %} data-caption="{{ item.text | strip_newlines | strip | escape }}{% if item.date %} ({{ item.date }}){% endif %}">
 		<img class="mediaphoto"
 		     src="{{ src }}"
 		     loading="lazy"
 		     alt="{{ item.alt | default: item.text | default: "Alkan lab photo" | strip_html | truncate: 120 }}">
-		{% if link %}</a>{% endif %}
+		</a>
 		<div class="spacer"></div>
 		{% if item.text %}
 		<div class="note mediacaption">
@@ -362,10 +363,12 @@ labphotos:
 			{{ photo.year }}{% if photo.text %} &mdash; {{ photo.text }}{% endif %}
 		</div>
 		<div class="spacer"></div>
+		<a class="zoom" href="{{ photo.image }}" data-caption="Alkan Lab, {{ photo.year }}{% if photo.text %}: {{ photo.text | escape }}{% endif %}">
 		<img class="labphoto"
 		     src="{{ photo.image }}"
 		     loading="lazy"
 		     alt="{{ photo.alt | default: photo.text | default: "Alkan lab group photo" }}{% if photo.year %}, {{ photo.year }}{% endif %}">
+		</a>
 		<div class="bigspacer"></div>
 	</div>
 </div>
@@ -387,6 +390,21 @@ labphotos:
 </div>
 
 </div>
+
+<dialog id="lightbox" aria-label="Photo viewer">
+	<button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+	<button type="button" class="lightbox-prev" aria-label="Previous photo">&#10094;</button>
+	<button type="button" class="lightbox-next" aria-label="Next photo">&#10095;</button>
+	<figure>
+		<img alt="">
+		<figcaption>
+			<span class="lightbox-caption"></span>
+			<a class="lightbox-original" target="_blank" rel="noopener" hidden>Original</a>
+		</figcaption>
+	</figure>
+</dialog>
+
+<script src="/js/lightbox.js" defer></script>
 
 <script>
 // Let /media/#all-lab-photos open the second tab directly, and keep the

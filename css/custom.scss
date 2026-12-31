@@ -386,6 +386,84 @@ a:hover .mediaphoto {
 	border-radius: 4px;
 }
 
+/* media page photo viewer, see js/lightbox.js */
+
+.zoom {
+	display: block;
+	cursor: zoom-in;
+}
+
+#lightbox {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	max-width: none;
+	max-height: none;
+	overflow: visible;
+}
+
+#lightbox::backdrop {
+	background: rgba(60, 60, 60, 0.85);
+}
+
+#lightbox figure {
+	margin: 0;
+}
+
+#lightbox img {
+	display: block;
+	height: auto;
+	border-radius: 4px;
+}
+
+#lightbox figcaption {
+	padding-top: 10px;
+	text-align: center;
+	color: #fff;
+}
+
+#lightbox figcaption a {
+	color: #fff;
+	text-decoration: underline;
+	margin-left: 8px;
+}
+
+#lightbox button {
+	position: fixed;
+	width: 48px;
+	height: 48px;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.45);
+	color: #fff;
+	font-size: 24px;
+	line-height: 48px;
+	padding: 0;
+	cursor: pointer;
+}
+
+#lightbox button:hover {
+	background: rgba(0, 0, 0, 0.75);
+}
+
+#lightbox .lightbox-close {
+	top: 16px;
+	right: 16px;
+	font-size: 34px;
+}
+
+#lightbox .lightbox-prev {
+	top: 50%;
+	left: 16px;
+	margin-top: -24px;
+}
+
+#lightbox .lightbox-next {
+	top: 50%;
+	right: 16px;
+	margin-top: -24px;
+}
+
 .talkbox {
 	min-height: 100px;
 }
